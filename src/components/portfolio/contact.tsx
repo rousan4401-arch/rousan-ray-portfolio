@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Github, Instagram, Linkedin, Mail, type LucideIcon } from "lucide-react";
 import { socials, type SocialKind } from "@/data/portfolio";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
@@ -7,6 +7,7 @@ const icons: Record<SocialKind, LucideIcon> = {
   email: Mail,
   github: Github,
   linkedin: Linkedin,
+  instagram: Instagram,
 };
 
 export function Contact() {
@@ -17,7 +18,7 @@ export function Contact() {
           Have a question or want to say hello? Reach me through any of these.
         </p>
       </Reveal>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {socials.map((social, index) => {
           const Icon = icons[social.kind];
           const body = (

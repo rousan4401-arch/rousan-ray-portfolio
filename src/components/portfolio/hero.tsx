@@ -37,6 +37,8 @@ export function Hero() {
               <img
                 src={profile.photo}
                 alt={`Portrait of ${profile.name}`}
+                width={720}
+                height={720}
                 fetchPriority="high"
                 className="size-full rounded-full object-cover"
               />

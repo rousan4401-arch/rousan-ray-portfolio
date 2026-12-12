@@ -2,6 +2,7 @@
  * All portfolio content lives here. Edit this file to update the site.
  * Items marked `placeholder: true` are shown with a "Placeholder" tag until replaced.
  */
+import portrait from "@/assets/rousan-ray-portrait.jpg.asset.json";
 
 export const profile = {
   name: "Rousan Ray",
@@ -10,8 +11,8 @@ export const profile = {
   universityShort: "MAKAUT",
   intro:
     "I'm a first-year BCA student learning to build software, one program and one web page at a time.",
-  /** Set to an image path or URL to replace the placeholder avatar. */
-  photo: null as string | null,
+  /** Square portrait; set to null to show the placeholder avatar. */
+  photo: portrait.url as string | null,
 };
 
 export const about = {
@@ -74,13 +75,14 @@ export const achievements: Achievement[] = [
   },
 ];
 
-export type SocialKind = "email" | "github" | "linkedin";
+export type SocialKind = "email" | "github" | "linkedin" | "instagram";
 
 export const socials: { kind: SocialKind; label: string; handle: string; href: string | null }[] =
   [
     { kind: "email", label: "Email", handle: "Add your email", href: null },
     { kind: "github", label: "GitHub", handle: "Add your GitHub", href: null },
     { kind: "linkedin", label: "LinkedIn", handle: "Add your LinkedIn", href: null },
+    { kind: "instagram", label: "Instagram", handle: "Add your Instagram", href: null },
   ];
 
 export const navLinks = [
