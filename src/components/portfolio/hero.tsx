@@ -32,7 +32,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={150} className="justify-self-center lg:justify-self-end">
-          <div className="avatar-ring relative size-56 rounded-full p-1 sm:size-72">
+          <div className="avatar-ring relative size-72 rounded-full p-1 sm:size-80 lg:size-96 xl:size-[26rem]">
             {profile.photo ? (
               <img
                 src={profile.photo}
