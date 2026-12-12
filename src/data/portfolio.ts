@@ -79,13 +79,28 @@ export const achievements: Achievement[] = [
 
 export type SocialKind = "email" | "github" | "linkedin" | "instagram";
 
-export const socials: { kind: SocialKind; label: string; handle: string; href: string | null }[] =
-  [
-    { kind: "email", label: "Email", handle: "Add your email", href: null },
-    { kind: "github", label: "GitHub", handle: "Add your GitHub", href: null },
-    { kind: "linkedin", label: "LinkedIn", handle: "Add your LinkedIn", href: null },
-    { kind: "instagram", label: "Instagram", handle: "Add your Instagram", href: null },
-  ];
+export const socials: { kind: SocialKind; label: string; handle: string; href: string | null }[] = [
+  {
+    kind: "email",
+    label: "Email",
+    handle: "rousan4401@gmail.com",
+    href: "mailto:rousan4401@gmail.com",
+  },
+  {
+    kind: "github",
+    label: "GitHub",
+    handle: "rousan4401-arch",
+    href: "https://github.com/rousan4401-arch",
+  },
+  // Profile link still needed: set href to the LinkedIn profile URL.
+  { kind: "linkedin", label: "LinkedIn", handle: "Rousan Ray", href: null },
+  {
+    kind: "instagram",
+    label: "Instagram",
+    handle: "@__r_o_u_s_a_n__",
+    href: "https://www.instagram.com/__r_o_u_s_a_n__/",
+  },
+];
 
 export const navLinks = [
   { label: "About", href: "#about" },
