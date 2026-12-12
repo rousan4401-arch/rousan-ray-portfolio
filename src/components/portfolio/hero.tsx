@@ -6,7 +6,12 @@ import { Reveal } from "./reveal";
 export function Hero() {
   return (
     <section id="top" className="hero-backdrop relative overflow-hidden pt-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:py-36">
+      <Reveal className="px-5 pt-10 text-center sm:pt-14">
+        <p className="text-gradient font-display text-xl font-semibold uppercase tracking-[0.3em] sm:text-3xl">
+          {profile.title}
+        </p>
+      </Reveal>
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:pt-16 lg:pb-32">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
             <span className="size-1.5 rounded-full bg-primary" />

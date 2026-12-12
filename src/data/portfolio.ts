@@ -6,6 +6,8 @@ import portrait from "@/assets/rousan-ray-portrait.jpg.asset.json";
 
 export const profile = {
   name: "Rousan Ray",
+  /** Headline shown centred at the top of the page. */
+  title: "Software Engineer",
   role: "First-year BCA student",
   university: "Maulana Abul Kalam Azad University of Technology",
   universityShort: "MAKAUT",
