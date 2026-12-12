@@ -18,7 +18,7 @@ export function Contact() {
           Have a question or want to say hello? Reach me through any of these.
         </p>
       </Reveal>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {socials.map((social, index) => {
           const Icon = icons[social.kind];
           const body = (
