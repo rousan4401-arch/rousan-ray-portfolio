@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio structure
+- All site copy lives in `src/data/portfolio.ts`; section components in `src/components/portfolio/` only render it. Why: content changes without touching layout.
+- The site is dark-only: dark values sit directly in `:root` of `src/styles.css`, with no `.dark` block. Why: there is no light theme to toggle.
