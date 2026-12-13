@@ -34,9 +34,6 @@
   --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-primary-glow: var(--primary-glow);
-  --color-midnight: var(--midnight);
-  --color-accent-violet: var(--accent-violet);
-  --color-accent-cyan: var(--accent-cyan);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -80,13 +77,10 @@
 }
 
 :root {
-  /* Dark-only site: deep black and midnight navy with blue, violet and cyan accents. */
+  /* Dark-only site: black background with subtle blue accents. */
   color-scheme: dark;
   --radius: 0.75rem;
-  --background: oklch(0.07 0.018 265);
-  --midnight: oklch(0.17 0.06 268);
-  --accent-violet: oklch(0.68 0.19 295);
-  --accent-cyan: oklch(0.84 0.12 205);
+  --background: oklch(0.07 0.004 260);
   --foreground: oklch(0.96 0.005 255);
   --card: oklch(0.12 0.008 260);
   --card-foreground: oklch(0.96 0.005 255);
@@ -119,14 +113,7 @@
   --sidebar-accent-foreground: oklch(0.96 0.005 255);
   --sidebar-border: oklch(1 0 0 / 9%);
   --sidebar-ring: oklch(0.7 0.15 252);
-  --gradient-primary: linear-gradient(
-    120deg,
-    var(--accent-cyan),
-    var(--primary) 55%,
-    var(--accent-violet)
-  );
-  --star: color-mix(in oklab, var(--foreground) 75%, transparent);
-  --star-dim: color-mix(in oklab, var(--primary-glow) 45%, transparent);
+  --gradient-primary: linear-gradient(120deg, var(--primary-glow), var(--primary));
   --shadow-glow: 0 0 40px -8px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
@@ -141,21 +128,6 @@
 
   body {
     background-color: var(--color-background);
-    /* Still starfield behind every section; three tile sizes hide the repeat. */
-    background-image:
-      radial-gradient(circle at 14% 22%, var(--star) 0 1px, transparent 1.6px),
-      radial-gradient(circle at 71% 64%, var(--star-dim) 0 1px, transparent 1.6px),
-      radial-gradient(circle at 38% 81%, var(--star) 0 0.8px, transparent 1.4px),
-      radial-gradient(circle at 86% 12%, var(--star-dim) 0 1.2px, transparent 2px),
-      radial-gradient(circle at 55% 43%, var(--star-dim) 0 0.8px, transparent 1.4px),
-      radial-gradient(circle at 9% 67%, var(--star) 0 1px, transparent 1.6px);
-    background-size:
-      310px 310px,
-      310px 310px,
-      470px 470px,
-      470px 470px,
-      690px 690px,
-      690px 690px;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -229,58 +201,16 @@
 @utility hero-backdrop {
   background-image:
     radial-gradient(
-      55% 45% at 50% 46%,
-      color-mix(in oklab, var(--primary) 20%, transparent),
+      60% 50% at 75% 20%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
       transparent
     ),
-    radial-gradient(
-      45% 40% at 12% 8%,
-      color-mix(in oklab, var(--accent-violet) 16%, transparent),
-      transparent
-    ),
-    radial-gradient(
-      40% 35% at 92% 88%,
-      color-mix(in oklab, var(--accent-cyan) 10%, transparent),
-      transparent
-    ),
-    linear-gradient(to bottom, color-mix(in oklab, var(--midnight) 70%, transparent), transparent);
-  &[data-universe="interactive"] {
-    cursor: grab;
-    /* Sideways swipes spin the planet; up and down still scroll the page. */
-    touch-action: pan-y;
-  }
-  &[data-dragging="true"] {
-    cursor: grabbing;
-  }
-}
-
-/* Still planet: shown while the 3D scene loads and on devices without WebGL. */
-@utility planet-static {
-  position: relative;
-  width: clamp(15rem, 36vw, 27rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-image: radial-gradient(
-    circle at 68% 28%,
-    color-mix(in oklab, var(--primary-glow) 70%, var(--primary)),
-    var(--primary) 22%,
-    var(--midnight) 58%,
-    var(--background) 82%
-  );
-  box-shadow:
-    0 0 90px -10px color-mix(in oklab, var(--accent-cyan) 45%, transparent),
-    -18px 12px 80px -20px color-mix(in oklab, var(--accent-violet) 60%, transparent),
-    inset -40px -30px 70px color-mix(in oklab, var(--background) 85%, transparent);
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 36% -42%;
-    border-radius: 50%;
-    border: 2px solid color-mix(in oklab, var(--accent-cyan) 50%, transparent);
-    border-top-color: transparent;
-    box-shadow: 0 6px 24px -6px color-mix(in oklab, var(--accent-violet) 60%, transparent);
-    transform: rotate(-16deg);
-  }
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    64px 64px,
+    64px 64px;
 }
 
 @utility reveal {
