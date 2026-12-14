@@ -92,8 +92,12 @@ export const socials: { kind: SocialKind; label: string; handle: string; href: s
     handle: "rousan4401-arch",
     href: "https://github.com/rousan4401-arch",
   },
-  // Profile link still needed: set href to the LinkedIn profile URL.
-  { kind: "linkedin", label: "LinkedIn", handle: "Rousan Ray", href: null },
+  {
+    kind: "linkedin",
+    label: "LinkedIn",
+    handle: "Rousan Ray",
+    href: "https://www.linkedin.com/in/rousan-ray-a3416140b",
+  },
   {
     kind: "instagram",
     label: "Instagram",
