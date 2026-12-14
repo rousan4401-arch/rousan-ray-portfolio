@@ -32,3 +32,5 @@ use the editor.
 ## Portfolio structure
 - All site copy lives in `src/data/portfolio.ts`; section components in `src/components/portfolio/` only render it. Why: content changes without touching layout.
 - The site is dark-only: dark values sit directly in `:root` of `src/styles.css`, with no `.dark` block. Why: there is no light theme to toggle.
+- Missing content is `null` or absent in `src/data/portfolio.ts` and components skip it; never render placeholder text. Why: the owner wants no placeholders or empty sections.
+- `src/components/ui/` holds only the shadcn components the site uses; add one back with the shadcn CLI when needed. Why: unused components were removed on request.

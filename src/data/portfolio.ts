@@ -1,103 +1,159 @@
 /**
  * All portfolio content lives here. Edit this file to update the site.
- * Items marked `placeholder: true` are shown with a "Placeholder" tag until replaced.
+ * Optional details that are not known yet are `null`; the page leaves them out.
  */
+import legacyScreenshot from "@/assets/legacy-shopping.jpg.asset.json";
 import portrait from "@/assets/rousan-ray-portrait.jpg.asset.json";
+
+export const githubUrl = "https://github.com/rousan4401-arch";
+export const linkedinUrl = "https://www.linkedin.com/in/rousan-ray-a3416140b";
 
 export const profile = {
   name: "Rousan Ray",
-  /** Headline shown centred at the top of the page. */
-  title: "Software Engineer",
-  role: "First-year BCA student",
+  title: "Aspiring Software Developer",
+  subtitle: ["BCA Student", "Programming Enthusiast", "Technology Explorer"],
+  intro: "Building my future in technology, one project and one line of code at a time.",
   university: "Maulana Abul Kalam Azad University of Technology",
-  universityShort: "MAKAUT",
-  intro:
-    "I'm a first-year BCA student learning to build software, one program and one web page at a time.",
-  /** Square portrait; set to null to show the placeholder avatar. */
-  photo: portrait.url as string | null,
+  photo: portrait.url,
 };
 
 export const about = {
   paragraphs: [
-    "I'm currently pursuing a Bachelor of Computer Applications at Maulana Abul Kalam Azad University of Technology. I'm building a foundation in programming with C and Python, and learning how the web works with HTML, CSS and JavaScript.",
+    "I am a first-year Bachelor of Computer Applications (BCA) student at Maulana Abul Kalam Azad University of Technology (MAKAUT), studying at the university's in-house campus.",
+    "My programming journey began with Python, and I am currently learning C programming to strengthen my understanding of programming fundamentals and problem-solving.",
+    "Alongside my academics, I have approximately 3 months of experience in the BPO industry, where I developed practical skills in communication, customer interaction, teamwork and handling real-world situations.",
+    "I am currently focused on building a strong foundation in computer science, improving my programming abilities and exploring different areas of technology. I believe in continuous learning and gaining practical experience through projects, workshops and hands-on development.",
   ],
-  placeholderNote:
-    "Add a few lines about your interests, what you enjoy building and what you want to learn next.",
 };
 
-export const education = [
+export type EducationEntry = {
+  stage: "Current" | "Previous";
+  degree: string;
+  institution: string;
+  campus: string | null;
+  /** Short facts shown as chips, e.g. period and status. */
+  details: string[];
+};
+
+export const education: EducationEntry[] = [
   {
+    stage: "Current",
     degree: "Bachelor of Computer Applications (BCA)",
-    institution: "Maulana Abul Kalam Azad University of Technology",
-    status: "First year",
-    period: "Add start year – Present",
+    institution: "Maulana Abul Kalam Azad University of Technology (MAKAUT)",
+    campus: "University In-house Campus",
+    details: ["2026 – Present", "First Year"],
+  },
+  {
+    stage: "Previous",
+    degree: "Higher Secondary Education (Class XII)",
+    institution: "Shree Jain Vidyalaya, Kolkata",
+    campus: null,
+    details: ["Completed"],
+  },
+  {
+    stage: "Previous",
+    degree: "Secondary Education (Class X)",
+    institution: "Shree Jain Vidyalaya, Kolkata",
+    campus: null,
+    details: ["Completed"],
   },
 ];
 
-export const skillGroups = [
-  { title: "Programming", skills: ["C programming", "Python"] },
-  { title: "Web", skills: ["HTML", "CSS", "JavaScript"] },
+export type SkillGroup = {
+  title: string;
+  /** `level` is an honest label such as "Beginner"; null shows the name alone. */
+  skills: { name: string; level: string | null }[];
+};
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Programming",
+    skills: [
+      { name: "Python", level: "Beginner" },
+      { name: "C Programming", level: "Currently Learning" },
+    ],
+  },
+  {
+    title: "Web Development",
+    skills: ["HTML", "CSS", "JavaScript"].map((name) => ({ name, level: null })),
+  },
+  {
+    title: "Professional Skills",
+    skills: [
+      "Communication",
+      "Customer Interaction",
+      "Teamwork",
+      "Problem Solving",
+      "Adaptability",
+    ].map((name) => ({ name, level: null })),
+  },
 ];
 
 export type Project = {
   title: string;
+  tagline: string;
   description: string;
   tags: string[];
-  link: string | null;
-  placeholder: boolean;
+  image: string;
+  liveUrl: string;
+  /** GitHub repository; null hides the button. */
+  repoUrl: string | null;
 };
 
-export const projects: Project[] = [1, 2, 3].map((n) => ({
-  title: `Project ${n}`,
-  description: "Add a short description of what this project does and what you learned.",
-  tags: ["Add tech used"],
-  link: null,
-  placeholder: true,
-}));
+export const projects: Project[] = [
+  {
+    title: "Legacy",
+    tagline: "Online Shopping Platform",
+    description:
+      "A modern e-commerce project focused on creating a user-friendly online shopping experience with product discovery and shopping functionality.",
+    tags: ["E-commerce", "Web App", "Online Shopping"],
+    image: legacyScreenshot.url,
+    liveUrl: "https://legacy-mobile-e-comm-5a74.bolt.host",
+    repoUrl: null,
+  },
+];
+
+export const experience = [
+  {
+    role: "BPO / Customer Support Experience",
+    duration: "Approximately 3 months",
+    description:
+      "Worked in the BPO industry, gaining practical experience in customer interaction, communication, teamwork and handling real-world customer situations.",
+  },
+];
 
 export type Achievement = {
-  kind: "Achievement" | "Workshop";
   title: string;
-  detail: string;
-  placeholder: boolean;
+  organiser: string;
+  event: string;
+  date: string;
+  award: string;
+  /** Certificate image URL; null shows the card without a preview. */
+  certificate: string | null;
 };
 
 export const achievements: Achievement[] = [
   {
-    kind: "Achievement",
-    title: "Achievement title",
-    detail: "Add the name, organiser and date of an achievement.",
-    placeholder: true,
-  },
-  {
-    kind: "Workshop",
-    title: "Workshop title",
-    detail: "Add the name, organiser and date of a workshop you attended.",
-    placeholder: true,
+    title: "Kolkata Tech Workshop",
+    organiser: "Kshitij, IIT Kharagpur",
+    event: "Kshitij 2027",
+    date: "1 November 2026",
+    award: "Certificate of Participation",
+    certificate: null,
   },
 ];
 
 export type SocialKind = "email" | "github" | "linkedin" | "instagram";
 
-export const socials: { kind: SocialKind; label: string; handle: string; href: string | null }[] = [
+export const socials: { kind: SocialKind; label: string; handle: string; href: string }[] = [
   {
     kind: "email",
     label: "Email",
     handle: "rousan4401@gmail.com",
     href: "mailto:rousan4401@gmail.com",
   },
-  {
-    kind: "github",
-    label: "GitHub",
-    handle: "rousan4401-arch",
-    href: "https://github.com/rousan4401-arch",
-  },
-  {
-    kind: "linkedin",
-    label: "LinkedIn",
-    handle: "Rousan Ray",
-    href: "https://www.linkedin.com/in/rousan-ray-a3416140b",
-  },
+  { kind: "github", label: "GitHub", handle: "rousan4401-arch", href: githubUrl },
+  { kind: "linkedin", label: "LinkedIn", handle: "Rousan Ray", href: linkedinUrl },
   {
     kind: "instagram",
     label: "Instagram",
@@ -111,6 +167,7 @@ export const navLinks = [
   { label: "Education", href: "#education" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Achievements", href: "#achievements" },
   { label: "Contact", href: "#contact" },
 ];

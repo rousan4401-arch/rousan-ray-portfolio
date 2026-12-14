@@ -3,6 +3,7 @@ import { About } from "@/components/portfolio/about";
 import { Achievements } from "@/components/portfolio/achievements";
 import { Contact } from "@/components/portfolio/contact";
 import { Education } from "@/components/portfolio/education";
+import { Experience } from "@/components/portfolio/experience";
 import { Hero } from "@/components/portfolio/hero";
 import { Projects } from "@/components/portfolio/projects";
 import { SiteFooter } from "@/components/portfolio/site-footer";
@@ -10,8 +11,8 @@ import { SiteNav } from "@/components/portfolio/site-nav";
 import { Skills } from "@/components/portfolio/skills";
 import { profile } from "@/data/portfolio";
 
-const title = `${profile.name} — BCA Student Portfolio`;
-const description = `Portfolio of ${profile.name}, a first-year BCA student at ${profile.university}: skills, projects, achievements and contact.`;
+const title = `${profile.name} — ${profile.title}`;
+const description = `Portfolio of ${profile.name}, a first-year BCA student at ${profile.university}: education, skills, projects, experience and contact.`;
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -39,6 +40,7 @@ function Index() {
         <Education />
         <Skills />
         <Projects />
+        <Experience />
         <Achievements />
         <Contact />
       </main>

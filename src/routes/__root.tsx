@@ -81,14 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Rousan Ray — BCA Student Portfolio" },
+      { title: "Rousan Ray — Aspiring Software Developer" },
       { name: "description", content: "Personal portfolio of Rousan Ray, a first-year BCA student: skills, projects and contact." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Rousan Ray — BCA Student Portfolio" },
+      { name: "author", content: "Rousan Ray" },
+      { property: "og:title", content: "Rousan Ray — Aspiring Software Developer" },
       { property: "og:description", content: "Personal portfolio of Rousan Ray, a first-year BCA student: skills, projects and contact." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

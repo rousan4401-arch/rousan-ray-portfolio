@@ -12,7 +12,7 @@ const icons: Record<SocialKind, LucideIcon> = {
 
 export function Contact() {
   return (
-    <Section id="contact" eyebrow="06 — Contact" title="Let's connect">
+    <Section id="contact" eyebrow="07 — Contact" title="Let's Connect">
       <Reveal>
         <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           Have a question or want to say hello? Reach me through any of these.
@@ -23,36 +23,27 @@ export function Contact() {
           const Icon = icons[social.kind];
           const body = (
             <>
-              <Icon className="size-5 shrink-0 text-primary" aria-hidden />
+              <Icon className="size-5 shrink-0 text-primary-glow" aria-hidden />
               <span className="min-w-0">
                 <span className="block text-sm font-medium">{social.label}</span>
                 <span className="block truncate text-sm text-muted-foreground">
                   {social.handle}
                 </span>
               </span>
-              {social.href && (
-                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
-              )}
+              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-glow" />
             </>
           );
-          const layout = "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 p-5";
           return (
             <li key={social.kind}>
               <Reveal delay={index * 100}>
-                {social.href ? (
-                  <a
-                    href={social.href}
-                    target={social.kind === "email" ? undefined : "_blank"}
-                    rel="noreferrer"
-                    className={`surface-card group ${layout}`}
-                  >
-                    {body}
-                  </a>
-                ) : (
-                  <div className={`rounded-xl border border-dashed border-border ${layout}`}>
-                    {body}
-                  </div>
-                )}
+                <a
+                  href={social.href}
+                  target={social.kind === "email" ? undefined : "_blank"}
+                  rel="noreferrer"
+                  className="surface-card group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 p-5"
+                >
+                  {body}
+                </a>
               </Reveal>
             </li>
           );

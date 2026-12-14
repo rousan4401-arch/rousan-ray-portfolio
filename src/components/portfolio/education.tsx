@@ -1,34 +1,46 @@
-import { GraduationCap } from "lucide-react";
 import { education } from "@/data/portfolio";
 import { Reveal } from "./reveal";
-import { Section } from "./section";
+import { Chip, Section } from "./section";
 
 export function Education() {
   return (
     <Section id="education" eyebrow="02 — Education" title="Education">
-      <div className="space-y-4">
-        {education.map((item) => (
-          <Reveal key={item.degree}>
-            <article className="surface-card grid grid-cols-[auto_minmax(0,1fr)] gap-5 p-6 sm:p-8">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <GraduationCap className="size-6" aria-hidden />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-display text-lg font-semibold sm:text-xl">{item.degree}</h3>
-                <p className="mt-1 text-muted-foreground">{item.institution}</p>
-                <div className="mt-4 flex flex-wrap gap-2 font-mono text-xs">
-                  <span className="rounded-full bg-primary/10 px-3 py-1 text-primary">
-                    {item.status}
-                  </span>
-                  <span className="rounded-full border border-border px-3 py-1 text-muted-foreground">
-                    {item.period}
-                  </span>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+      <ol className="relative max-w-3xl space-y-6 border-l border-border pl-8 sm:pl-10">
+        {education.map((item) => {
+          const current = item.stage === "Current";
+          return (
+            <li key={item.degree} className="relative">
+              <span
+                aria-hidden
+                className={`absolute top-7 -left-8 size-3.5 -translate-x-1/2 rounded-full border-2 border-background sm:-left-10 ${
+                  current ? "bg-primary ring-4 ring-primary/25" : "bg-muted-foreground"
+                }`}
+              />
+              <Reveal>
+                <article className="surface-card p-6">
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-glow">
+                    {item.stage}
+                  </p>
+                  <h3 className="mt-2 font-display text-lg font-semibold sm:text-xl">
+                    {item.degree}
+                  </h3>
+                  <p className="mt-1 text-muted-foreground">{item.institution}</p>
+                  {item.campus && (
+                    <p className="mt-0.5 text-sm text-muted-foreground">{item.campus}</p>
+                  )}
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {item.details.map((detail, index) => (
+                      <Chip key={detail} accent={current && index === 0}>
+                        {detail}
+                      </Chip>
+                    ))}
+                  </div>
+                </article>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ol>
     </Section>
   );
 }
