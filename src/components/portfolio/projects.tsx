@@ -10,23 +10,31 @@ export function Projects() {
       <div className="space-y-6">
         {projects.map((project) => (
           <Reveal key={project.title}>
-            <article className="surface-card grid overflow-hidden lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open ${project.title} live website`}
-                className="group block overflow-hidden border-b border-border lg:border-r lg:border-b-0"
-              >
-                <img
-                  src={project.image}
-                  alt={`Screenshot of the ${project.title} home page`}
-                  width={1120}
-                  height={700}
-                  loading="lazy"
-                  className="aspect-[16/10] size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </a>
+            <article
+              className={
+                project.image
+                  ? "surface-card grid overflow-hidden lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+                  : "surface-card overflow-hidden"
+              }
+            >
+              {project.image && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${project.title} live website`}
+                  className="group block overflow-hidden border-b border-border lg:border-r lg:border-b-0"
+                >
+                  <img
+                    src={project.image}
+                    alt={`Screenshot of the ${project.title} home page`}
+                    width={1120}
+                    height={700}
+                    loading="lazy"
+                    className="aspect-[16/10] size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
+              )}
               <div className="flex flex-col justify-center p-6 sm:p-8">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-glow">
                   {project.tagline}

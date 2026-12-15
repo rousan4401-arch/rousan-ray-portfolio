@@ -95,7 +95,8 @@ export type Project = {
   tagline: string;
   description: string;
   tags: string[];
-  image: string;
+  /** Screenshot URL; null shows the card without a picture. */
+  image: string | null;
   liveUrl: string;
   /** GitHub repository; null hides the button. */
   repoUrl: string | null;
@@ -110,6 +111,16 @@ export const projects: Project[] = [
     tags: ["E-commerce", "Web App", "Online Shopping"],
     image: legacyScreenshot.url,
     liveUrl: "https://legacy-mobile-e-comm-5a74.bolt.host",
+    repoUrl: null,
+  },
+  {
+    title: "StudyMate AI",
+    tagline: "AI-Powered Study Assistant",
+    description:
+      "An AI-powered study assistant that helps students understand difficult concepts, solve maths problems, learn programming, prepare for exams and get simple explanations instantly. Its goal is to make learning easier, smarter and faster for every student.",
+    tags: ["AI", "Study Assistant", "Education"],
+    image: null,
+    liveUrl: "https://ai.studio/apps/9625dde4-0c88-4c91-953b-fc7f725f72a5",
     repoUrl: null,
   },
 ];
