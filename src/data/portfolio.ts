@@ -2,6 +2,7 @@
  * All portfolio content lives here. Edit this file to update the site.
  * Optional details that are not known yet are `null`; the page leaves them out.
  */
+import workshopCertificate from "@/assets/kshitij-workshop-certificate.jpg.asset.json";
 import legacyScreenshot from "@/assets/legacy-shopping.jpg.asset.json";
 import portrait from "@/assets/rousan-ray-portrait.jpg.asset.json";
 
@@ -139,7 +140,7 @@ export const achievements: Achievement[] = [
     event: "Kshitij 2027",
     date: "1 November 2026",
     award: "Certificate of Participation",
-    certificate: null,
+    certificate: workshopCertificate.url,
   },
 ];
 
