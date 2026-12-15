@@ -4,6 +4,7 @@
  */
 import workshopCertificate from "@/assets/kshitij-workshop-certificate.jpg.asset.json";
 import legacyScreenshot from "@/assets/legacy-shopping.jpg.asset.json";
+import studymateScreenshot from "@/assets/studymate-ai.jpg.asset.json";
 import portrait from "@/assets/rousan-ray-portrait.jpg.asset.json";
 
 export const githubUrl = "https://github.com/rousan4401-arch";
@@ -119,8 +120,8 @@ export const projects: Project[] = [
     description:
       "An AI-powered study assistant that helps students understand difficult concepts, solve maths problems, learn programming, prepare for exams and get simple explanations instantly. Its goal is to make learning easier, smarter and faster for every student.",
     tags: ["AI", "Study Assistant", "Education"],
-    image: null,
-    liveUrl: "https://ai.studio/apps/9625dde4-0c88-4c91-953b-fc7f725f72a5",
+    image: studymateScreenshot.url,
+    liveUrl: "https://studymate-ai-2812.ai.studio",
     repoUrl: null,
   },
 ];
